@@ -1,6 +1,6 @@
 this document is a work-in-progress
 
-# makeFetchAction(apiName, configCreator, selectors)
+# makeFetchAction()
 
 This function will generate `actionCreator`s and `selector`s for you.
 
