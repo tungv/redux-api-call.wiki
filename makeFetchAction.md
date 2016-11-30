@@ -55,11 +55,71 @@ key | type | description
 
 ## Example:
 ```js
+// EXAMPLE 1
 // this will create data selector and action creator for your components to use
 const { dataSelector, actionCreator } = makeFetchAction(
-  'MY_TODO_LIST',
+  'TODO_LIST',
   ({ page, limit }) => ({
     endpoint: `/api/v1/todos?page=${page}&limit=${limit}`,
+    method: 'GET',
   })
 );
+
+// trigger fetch action
+store.dispatch(actionCreator({ page: 1, limit: 10 });
+```
+
+```js
+// EXAMPLE 2:
+// use data from redux store to construct APICallingAction
+makeFetchAction(
+  'MY_TODO_LIST',
+  ({ page, limit }) => ({
+    endpoint: state => `/api/v1/todos?page=${page}&limit=${limit}&userId=${state.session.userId}`,
+    method: 'GET',
+  })
+);
+```
+
+```js
+// EXAMPLE 3
+// dynamic method 
+makeFetchAction(
+  'CHANGE_STARRED_STATUS',
+  () => ({
+    endpoint: '/api/v1/repos/redux-api-call/star',
+    method: (state) => state.starred ? 'DELETE' : 'PUT', // if currently starred, then use DELETE, otherwise use 'PUT'
+  })
+);
+```
+
+```js
+// EXAMPLE  4
+// using reselect
+import { createSelector } from 'reselect';
+
+const currentUserIdSelector = (state) => state.session.userId;
+const pickedGroceriesOptions = (state) => state.cart.items.filter(item => item.type === 'GROCERY');
+
+const bodySelector = createSelector(
+  currentUserIdSelector,
+  pickedGroceriesOptions,
+  (userId, groceries) => JSON.stringify({
+    buyer: userId,
+    items: groceries
+  })
+);
+
+const { actionCreator } = makeFetchAction(
+  'CHECKOUT',
+  () => ({
+    endpoint: '/api/cart/checkout',
+    method: 'POST',
+    headers: {
+      'CONTENT-TYPE': 'application/json',
+      accepted: 'application/json'
+    },
+    body: bodySelector // we use the above "composed" selector
+  })
+)
 ```
