@@ -48,7 +48,7 @@ key | type | description
 `dataSelector` | selector | a function that takes `state` and returns the latest fetch result or null if no success call is made.
 `errorSelector` | selector | a function that takes `state` and returns the latest fetch error or null if no failed call is made.
 `isFetchingSelector` | selector | a function that takes `state` and returns true if there's an outgoing request for this api.
-`actionCreator` | action creator | when invoked, this function will compute an `APICallingActionDescription` and return a `FluxStandardAction` or a "thunk-like" `Action` ([see above](#Dynamic-description)). When bound, this will eventually trigger a `fetch` call to server using `middleware`.
+`actionCreator` | action creator | when invoked, this function will compute an `APICallingActionDescription` and return a `FluxStandardAction` or a "thunk-like" `Action` ([see above](#dynamic-description)). When bound, this will eventually trigger a `fetch` call to server using `middleware`.
 `updater` | action creator | (*experimental*) when invoked with a plain object, this will return an `action` that attempt to replace the latest fetch result with that object. Useful for optimistic update.
 
 
