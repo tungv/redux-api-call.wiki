@@ -20,7 +20,7 @@ makeFetchAction = (
  name | type | required | description
 ------|------|----------|-------------
 apiName | string | yes  | act as an identifier for each API. It is the key in your redux store under `api_calls`
-endpointFactory | Function | yes | A function that returns this API description, think of it as a request template that is called on every outgoing request for this particular API.
+endpointFactory | Function | yes | A function that returns this API [description](#api-calling-action-description), think of it as a request template that is called on every outgoing request for this particular API.
 
 ### API Calling Action Description
 
