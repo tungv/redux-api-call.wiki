@@ -126,17 +126,27 @@ const { actionCreator } = makeFetchAction(
 // EXAMPLE 5
 // optimistic updates (experimental feature)
 
-const { actionCreator, updater, dataSelector } = makeFetchAction('MARK_TODO_AS_DONE', (id) => ({ /* ... */ }));
+const { updater, dataSelector } = makeFetchAction('LIST_ALL_TODOS', () => ({
+  method: 'GET',
+  endpoint: '/api/todos/'
+});
+const { actionCreator } = makeFetchAction('MARK_TODO_AS_DONE', (id) => ({
+  method: 'PUT',
+  endpoint: `/api/todo/${id}`,
+  body: JSON.stringify({ done: true }),
+  headers: { 'content-type': 'application/json' }
+}));
 
 // create a thunk action creator
 const markAsDone = (id) => (dispatch, getState) => {
-  // start the actual request
+  // start the actual request PUT /api/todo/{id}
   dispatch(actionCreator(id));
-  
-  // optimistic update
+
+  // optimistic update to todos list
 
   // let assume allTodos is stored as a hash of id => todo
   const allTodos = dataSelector(getState());
+
   // we expect after submit, attribute done of the given todo must become true
   const optimisticTodo = Object.assign({}, allTodos[id], { done: true });
   const optimisticTodoList = Object.assign({}, allTodos, { [id]: optimisticTodo });
