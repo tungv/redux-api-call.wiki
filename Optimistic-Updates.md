@@ -27,11 +27,11 @@ const markAsDone = (id) => (dispatch, getState) => {
   // let assume allTodos is stored as a hash of id => todo
   const allTodos = dataSelector(getState());
 
-  // we expect after submit, attribute done of the given todo must become true
+  // we expect after submitting, attribute done of the given todo must become true
   const optimisticTodo = Object.assign({}, allTodos[id], { done: true });
   const optimisticTodoList = Object.assign({}, allTodos, { [id]: optimisticTodo });
 
-  // this will replace your optimistic todo list with the latest result from API.
+  // this will replace your latest result from API with the optimistic todo list from above.
   // if the actual request has the same result with optimistic values, nothing will change in UI.
   // otherwise, next server response will overwrite optimistic values as expected
   dispatch(updater(optimisticTodoList);
