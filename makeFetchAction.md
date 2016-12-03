@@ -1,5 +1,3 @@
-this document is a work-in-progress
-
 # makeFetchAction()
 
 This function will generate `actionCreator`s and `selector`s for you. Note that no reducer is created in the progress.
