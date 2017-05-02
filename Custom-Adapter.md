@@ -113,7 +113,8 @@ const adapter = composeAdapters(json, fetch);
 
 Other examples transformer:
 
-```
+```js
+// get token from redux store and add it to authorization header
 const addToken = (next, getState) => async (req) => {
   const token = getState().sessions.token;
   const nextReq = {
@@ -128,7 +129,8 @@ const addToken = (next, getState) => async (req) => {
 }
 ```
 
-```
+```js
+// stringify a body object and add request headers
 const stringify = (next) => async (req) => {
   // only stringify POST, PUT, PATCH requests with body is an object
   if (req.method.match(/POST|PUT|PATCH/) && typeof req.body === 'object') {
