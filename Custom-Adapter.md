@@ -6,10 +6,12 @@ Beside the default `middleware`, redux-api-call` package also exports 2 importan
 1. `createAPIMiddleware(adapter: APIAdapter): ReduxMiddleware`
 2. `composeAdapters(...transformers: Transformer[]): APIAdapter`
 
-# createAPIMiddleware
+## createAPIMiddleware
 For simple use-cases, you only need to use `createAPIMiddleware` and pass an adapter to it. The simplest form of adapter is:
 
 ```js
+import { createAPIMiddleware } from 'redux-api-call';
+
 const simplestAdapter = (getState) => async (req) => {
   return {
     payload: { key: 'value' },
@@ -67,3 +69,42 @@ const fetchWithTokenAdapter = (getState) => async (req) => {
 };
 ```
 
+## composeAdapters
+If you want to add more custom logic to your request/response flow, it's better to decompose them to smaller chunk of code. This is where `composeAdapters` shines. Think of it like the `redux`'s `applyMiddlewares` function.
+
+```js
+import { composeAdapters } from 'redux-api-call';
+
+const fetch = (next) => async ({endpoint, ...others}) => {
+  const resp = await fetch(endpoint, others);
+  if (!resp.ok) {
+    const error = new Error('Bad Response');
+    error.payload = await resp.text();
+    error.headers = resp.headers;
+    throw error;
+  }
+
+  return next({
+    payload: await resp.text(),
+    meta: resp.headers,
+  });
+};
+
+const json = (next) => async (req) => {
+  try {
+    const { payload, ...others } = await next(req);
+    return {
+      payload: tryJSON(payload),
+      ...others
+    }
+
+  } catch ({ payload, ...others }) {
+    throw {
+      payload: tryJSON(payload),
+      ...others
+    }
+  }
+}
+
+const adapter = composeAdapters(json, fetch);
+```
