@@ -23,7 +23,7 @@ const apiMiddleware = createAPIMiddleware(simplestAdapter);
 
 If you're not familiar with `async/await` syntax, you can always use `Promise` instead.
 
-```
+```js
 // this above example but use Promise
 const simplestAdapter = (getState) => (req) => new Promise(resolve => resolve({
   payload: { key: 'value' },
