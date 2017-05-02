@@ -3,8 +3,8 @@ Custom Adapter is a simple yet powerful method to add your own logic to the requ
 # Concepts
 Beside the default `middleware`, redux-api-call` package also exports 2 important functions:
 
-1. createAPIMiddleware(adapter: APIAdapter): ReduxMiddleware
-2. composeAdapters(...transformers: Transformer[]): APIAdapter
+1. `createAPIMiddleware(adapter: APIAdapter): ReduxMiddleware`
+2. `composeAdapters(...transformers: Transformer[]): APIAdapter`
 
 # createAPIMiddleware
 For simple use-cases, you only need to use `createAPIMiddleware` and pass an adapter to it. The simplest form of adapter is:
