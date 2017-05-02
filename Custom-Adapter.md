@@ -107,6 +107,7 @@ const json = (next) => async (req) => {
 }
 
 const adapter = composeAdapters(json, fetch);
+// this above example is what the default middleware does
 ```
 
 `composeAdapters` may help you to implement one unit of logic (transformer or interceptor) at a time and compose them before passing the final adapter to `createAPIMiddleware`.
