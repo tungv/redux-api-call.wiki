@@ -108,3 +108,38 @@ const json = (next) => async (req) => {
 
 const adapter = composeAdapters(json, fetch);
 ```
+
+`composeAdapters` may help you to implement one unit of logic (transformer or interceptor) at a time and compose them before passing the final adapter to `createAPIMiddleware`.
+
+Other examples transformer:
+
+```
+const addToken = (next, getState) => async (req) => {
+  const token = getState().sessions.token;
+  const nextReq = {
+    ...req,
+    headers: {
+      ...req.headers,
+      authorization: `Token token=${token}`
+    }
+  };
+
+  return next(req);
+}
+```
+
+```
+const stringify = (next) => async (req) => {
+  // only stringify POST, PUT, PATCH requests with body is an object
+  if (req.method.match(/POST|PUT|PATCH/) && typeof req.body === 'object') {
+    const body = JSON.stringify(req.body);
+    const headers = {
+      ...req.headers,
+      'content-type': 'application/json'
+    }
+    return next({ ...req, body, headers });
+  }
+
+  return next(req);
+}
+```
