@@ -1,7 +1,7 @@
 Custom Adapter is a simple yet powerful method to add your own logic to the request/response flow with `redux-api-call`
 
 # Concepts
-Beside the default `middleware`, redux-api-call` package also exports 2 important functions:
+Beside the default `middleware`, `redux-api-call` package also exports 2 important functions:
 
 1. `createAPIMiddleware(adapter: APIAdapter): ReduxMiddleware`
 2. `composeAdapters(...transformers: Transformer[]): APIAdapter`
@@ -126,7 +126,7 @@ const addToken = (next, getState) => async (req) => {
     }
   };
 
-  return next(req);
+  return next(nextReq);
 }
 ```
 
